@@ -52,7 +52,7 @@
     decideButtons.forEach(function (button) { button.hidden = state.decision !== null; });
     resetButton.hidden = state.decision === null;
     if (state.decision === 'treat') {
-      decisionHint.textContent = 'Simulated decision recorded: treatment approved, with a clinician-set dose limit.';
+      decisionHint.textContent = 'Simulated decision recorded. The affected region is now shown as resolved.';
     } else if (state.decision === 'watch') {
       decisionHint.textContent = 'Simulated decision recorded: keep watching, recheck at the next visit.';
     } else {
@@ -64,11 +64,18 @@
     var n = activeChannelCount();
     var week = state.week;
     var flagged = state.scenario === 'review';
+    var treated = flagged && state.decision === 'treat';
 
     scan.setWeek(week);
-    scan.setFlagged(flagged);
-    if (flagTag) flagTag.hidden = !flagged;
-    stage.setAttribute('data-flagged', String(flagged));
+    scan.setFlagged(flagged && !treated);
+    scan.setTreated(treated);
+    if (flagTag) {
+      flagTag.hidden = !flagged;
+      flagTag.textContent = treated ? 'Region treated (simulated)' : 'Region flagged for review';
+      flagTag.classList.toggle('scan-flag--treated', treated);
+    }
+    stage.setAttribute('data-flagged', String(flagged && !treated));
+    stage.setAttribute('data-treated', String(treated));
 
     weekOutputs.forEach(function (output) { output.textContent = 'Week ' + week; });
 
@@ -77,10 +84,15 @@
       setColumn('analysis', 'Nothing to compare while every channel is switched off.', 'off');
       setColumn('team', 'No alert can form without a signal. Turn a channel back on to continue.', 'off');
     } else if (flagged) {
-      setColumn('sense', n + ' of 4 channels active. One pattern sits outside this baby’s learned range for week ' + week + '.', 'on');
-      setColumn('analysis', 'The model flags a region for review. It offers a question, not a diagnosis.', 'warm');
-      if (state.decision === 'treat') {
-        setColumn('team', 'Simulated decision: treatment approved, with a clinician-set dose limit.', 'on');
+      if (treated) {
+        setColumn('sense', n + ' of 4 channels active. The treated region sits back inside this baby’s learned range for week ' + week + '.', 'on');
+        setColumn('analysis', 'The previously flagged region now shows a usual pattern. This response is simulated.', 'on');
+      } else {
+        setColumn('sense', n + ' of 4 channels active. One pattern sits outside this baby’s learned range for week ' + week + '.', 'on');
+        setColumn('analysis', 'The model flags a region for review. It offers a question, not a diagnosis.', 'warm');
+      }
+      if (treated) {
+        setColumn('team', 'Simulated decision: treatment approved. The affected region is shown as resolved.', 'on');
       } else if (state.decision === 'watch') {
         setColumn('team', 'Simulated decision: no treatment yet. Keep watching and recheck.', 'on');
       } else {

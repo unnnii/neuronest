@@ -169,6 +169,7 @@
     this.ctx = canvas.getContext('2d');
     this.week = options.week || 24;
     this.flagged = !!options.flagged;
+    this.treated = false;
     this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.playing = !this.reduced;
     /* start with the beam already partway down so the first paint reads as a scan in progress */
@@ -230,6 +231,11 @@
 
   BrainScan.prototype.setFlagged = function (flagged) {
     this.flagged = !!flagged;
+    if (!this.playing) this.render();
+  };
+
+  BrainScan.prototype.setTreated = function (treated) {
+    this.treated = !!treated;
     if (!this.playing) this.render();
   };
 
@@ -315,6 +321,7 @@
     }
 
     if (this.flagged) this.drawFlag(ctx, c, idle);
+    else if (this.treated) this.drawTreated(ctx, c, idle);
 
     ctx.restore();
     ctx.restore();
@@ -561,6 +568,45 @@
     ctx.beginPath();
     ctx.arc(0, 0, 4, 0, TAU);
     ctx.fill();
+    ctx.restore();
+  };
+
+  /* The flagged region after simulated treatment: amber is replaced by a calm lime check. */
+  BrainScan.prototype.drawTreated = function (ctx, c, t) {
+    var x = 618, y = 372;
+    var pulse = this.reduced ? 0.45 : (t * 0.0018) % 1;
+
+    ctx.save();
+    ctx.translate(x, y);
+
+    ctx.fillStyle = c.acidFill;
+    ctx.beginPath();
+    ctx.arc(0, 0, 72, 0, TAU);
+    ctx.fill();
+
+    /* slow outward ring to show the region settling down */
+    ctx.strokeStyle = c.acidSoft;
+    ctx.lineWidth = 1.6;
+    ctx.globalAlpha = 0.8 * (1 - pulse);
+    ctx.beginPath();
+    ctx.arc(0, 0, 44 + pulse * 44, 0, TAU);
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+
+    ctx.strokeStyle = c.acid;
+    ctx.lineWidth = 2.4;
+    ctx.beginPath();
+    ctx.arc(0, 0, 30, 0, TAU);
+    ctx.stroke();
+
+    /* check mark */
+    ctx.lineWidth = 4.2;
+    ctx.beginPath();
+    ctx.moveTo(-12, 1);
+    ctx.lineTo(-3, 10);
+    ctx.lineTo(13, -9);
+    ctx.stroke();
+
     ctx.restore();
   };
 
