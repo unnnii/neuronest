@@ -38,7 +38,6 @@ assets/
 ## Notes
 
 - Everything shown in the scan bay is an illustrative simulation. There is no patient data, and none of the readouts are clinical measurements.
-- The bio-foundry deck is explicitly labelled fiction. It exists to test how such a system should behave, not to describe medicine that exists. Keep that labelling if you reuse the copy.
 - The site works without tracking, cookies, analytics or external CDNs. Fonts are served locally.
 - Motion respects `prefers-reduced-motion`; the scan renders as a still, fully lit frame and the pause control is removed.
 - The care-loop tabs and mobile menu need JavaScript; the copy, diagrams and FAQ remain readable without it.

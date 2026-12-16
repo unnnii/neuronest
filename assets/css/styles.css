@@ -2867,21 +2867,6 @@ li {
   max-width: 42ch;
 }
 
-.deck-note {
-  max-width: 42ch;
-  margin-top: var(--space-xl);
-  padding-left: var(--space-md);
-  border-left: 2px solid var(--color-warm-line);
-  color: var(--color-faint);
-  font-size: var(--text-sm);
-  line-height: 1.5;
-}
-
-.deck-note strong {
-  color: var(--color-warm);
-  font-weight: 500;
-}
-
 /* deck contents panel */
 .deck-index {
   padding: var(--space-lg);
@@ -2981,11 +2966,6 @@ li {
   font-size: var(--text-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.deck__label b {
-  color: var(--color-warm);
-  font-weight: 500;
 }
 
 .deck__dots {
@@ -3314,10 +3294,6 @@ li {
 }
 
 @media (max-width: 40rem) {
-  .deck__label-long {
-    display: none;
-  }
-
   .dk-bar {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
