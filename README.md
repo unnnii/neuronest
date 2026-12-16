@@ -1,6 +1,6 @@
 # NeuroNest website
 
-A static, five-page site for the NeuroNest concept: a speculative maternal implant that would follow a baby's brain development before birth, with a clinician and the mother always deciding together.
+A static, four-page site for the NeuroNest concept: a speculative maternal implant that would follow a baby's brain development before birth, with a clinician and the mother always deciding together.
 
 The original Claude artifact (`~/Downloads/NeuroNest_ Before the first breath.html`) is kept untouched. This folder is the proper website built from it.
 
@@ -8,7 +8,6 @@ The original Claude artifact (`~/Downloads/NeuroNest_ Before the first breath.ht
 
 - `index.html` — hero with the live brain-scan bay, the idea, the four-step care loop (interactive tabs), evidence and limits, and a closing statement.
 - `how-it-works.html` — the care loop in detail with instrument diagrams, an explainer, and a questions section.
-- `science.html` — what is real today, what is in the lab, what is concept only, plus the four design rules.
 - `biofoundry.html` — a presentation-style deck for the furthest edge of the concept: a subdermal bio-foundry that would scan transcription and folding, steer nanobots across the placenta, repair structure and wiring, then dissolve. Arrow keys, buttons and dots move between slides.
 - `demo.html` — an interactive scan simulator: change the gestational week, switch to a flagged scenario, toggle sensing channels, and make a simulated clinician decision.
 
